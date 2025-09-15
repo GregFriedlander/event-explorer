@@ -1,0 +1,39 @@
+<section class="space-y-6 p-4 max-w-7xl mx-auto">
+  <!-- 1) Search form -->
+  <app-search-form (submitted)="events.submitSearch($event.keyword, $event.postalCode)">
+  </app-search-form>
+
+  <!-- 2) Results header (chips + range) -->
+  <app-results-header
+    [keyword]="searchQuery.keyword()"
+    [zip]="searchQuery.zip()"
+    [rangeLabel]="events.rangeLabel()"
+  >
+  </app-results-header>
+
+  <!-- 3) Pagination / page-size -->
+  <app-pagination-controls
+    [pageNumber]="events.pageInfo().number"
+    [totalPages]="events.pageInfo().totalPages"
+    [pageSize]="pagination.pageSize()"
+    (prev)="events.prevPage()"
+    (next)="events.nextPage()"
+    (pageSizeChange)="events.setPageSize($event)"
+  >
+  </app-pagination-controls>
+
+  <!-- 4) Grid -->
+  <app-event-grid [events]="events.cards()" [loading]="events.isLoading()" (openDetails)="openDetails($event)">
+    <ng-template let-e>
+      <app-bookmark-toggle
+        [bookmarked]="bookmarks.has(e.id)()"
+        (bookmarkedChange)="bookmarks.set(e.id, $event)"
+      >
+      </app-bookmark-toggle>
+
+      <button class="px-3 py-1 rounded border" (click)="$event.stopPropagation(); openDetails(e)">
+        View details
+      </button>
+    </ng-template>
+  </app-event-grid>
+</section>

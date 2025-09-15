@@ -1,0 +1,18 @@
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+  @if (loading()) { @for (i of placeholders; track i) {
+  <article data-testid="skeleton" class="flex flex-col rounded-xl border shadow-sm overflow-hidden">
+    <div class="h-40 w-full bg-slate-200 animate-pulse"></div>
+    <div class="p-4 space-y-3">
+      <div class="h-5 w-5/6 bg-slate-200 animate-pulse rounded"></div>
+      <div class="h-4 w-2/3 bg-slate-200 animate-pulse rounded"></div>
+      <div class="pt-3 flex gap-2">
+        <div class="h-8 w-24 bg-slate-200 animate-pulse rounded"></div>
+        <div class="h-8 w-28 bg-slate-200 animate-pulse rounded"></div>
+      </div>
+    </div>
+  </article>
+  } } @else { @for (e of events(); track e.id) {
+  <app-event-card [event]="e" [actionsTpl]="actionsTpl" (cardClick)="openDetails.emit(e)">
+  </app-event-card>
+  } }
+</div>

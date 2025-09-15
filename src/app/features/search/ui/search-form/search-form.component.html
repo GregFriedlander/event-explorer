@@ -1,0 +1,15 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid gap-3 sm:grid-cols-[1fr_200px_auto]">
+  <input
+    type="text"
+    formControlName="keyword"
+    placeholder="Search keyword"
+    class="h-12 rounded-lg border px-4"
+  />
+  <input
+    type="text"
+    formControlName="postalCode"
+    placeholder="Zipcode"
+    class="h-12 rounded-lg border px-4"
+  />
+  <button type="submit" class="h-12 rounded-lg bg-blue-600 text-white px-6">Search</button>
+</form>

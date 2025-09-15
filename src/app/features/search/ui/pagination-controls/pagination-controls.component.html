@@ -1,0 +1,36 @@
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-4 pb-4">
+  <label class="text-sm text-slate-600">
+    Per page
+    <select
+      class="ml-2 border rounded px-2 py-1"
+      [value]="pageSize()"
+      (change)="pageSizeChange.emit(+$any($event.target).value)"
+    >
+      <option [value]="10">10</option>
+      <option [value]="20">20</option>
+      <option [value]="50">50</option>
+    </select>
+  </label>
+
+  <nav class="flex items-center gap-2" aria-label="Pagination">
+    <button
+      class="px-3 py-1 border rounded disabled:opacity-50"
+      (click)="prev.emit()"
+      [disabled]="pageNumber() <= 0"
+    >
+      ‹ Prev
+    </button>
+
+    <span class="text-sm">
+      Page {{ pageNumber() + 1 }} @if (totalPages() > 0) { of {{ totalPages() }} }
+    </span>
+
+    <button
+      class="px-3 py-1 border rounded disabled:opacity-50"
+      (click)="next.emit()"
+      [disabled]="pageNumber() >= totalPages() - 1"
+    >
+      Next ›
+    </button>
+  </nav>
+</div>

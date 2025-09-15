@@ -1,0 +1,88 @@
+<div class="fixed inset-0 z-50" (click)="onClose()">
+  <div class="absolute inset-0 bg-black/50" aria-hidden="true"></div>
+
+  <div class="absolute inset-0 grid place-items-center min-h-dvh p-4">
+    <article
+      class="bg-white rounded-xl shadow-xl w-full max-w-3xl overflow-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="event-modal-title"
+      cdkTrapFocus
+      cdkTrapFocusAutoCapture
+      (click)="$event.stopPropagation()"
+    >
+      @if (!vm.ready()) {
+      <!-- skeleton (same as before) -->
+      <div class="w-full h-64 bg-slate-200 animate-pulse"></div>
+      <div class="p-4 space-y-4">
+        <div class="h-7 w-3/4 bg-slate-200 animate-pulse rounded"></div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <div class="h-4 w-24 bg-slate-200 animate-pulse rounded"></div>
+            <div class="h-4 w-40 bg-slate-200 animate-pulse rounded"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="h-4 w-20 bg-slate-200 animate-pulse rounded"></div>
+            <div class="h-4 w-48 bg-slate-200 animate-pulse rounded"></div>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <div class="h-9 w-28 bg-slate-200 animate-pulse rounded"></div>
+        </div>
+      </div>
+      } @else {
+      <img class="w-full h-64 object-cover" [src]="vm.imageUrl()" [alt]="vm.name()" />
+
+      <div class="p-4 space-y-4">
+        <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <h1 id="event-modal-title" class="text-xl font-semibold">{{ vm.name() }}</h1>
+
+          <!-- bookmark controlled by the global store -->
+          @if (vm.event(); as e) {
+          <app-bookmark-toggle
+            [bookmarked]="isBookmarked(e.id)"
+            (bookmarkedChange)="setBookmark(e.id, $event)"
+          >
+          </app-bookmark-toggle>
+          }
+        </header>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <div class="text-sm font-semibold uppercase text-slate-700 mb-1">Date & Time</div>
+            @if (vm.isoStart()) {
+            <div>
+              {{ vm.isoStart() | date : 'fullDate' }} at {{ vm.isoStart() | date : 'shortTime' }}
+            </div>
+            } @else {
+            <div>—</div>
+            }
+          </div>
+
+          <div>
+            <div class="text-sm font-semibold uppercase text-slate-700 mb-1">Venue</div>
+            <div>
+              {{ vm.venueName() }}<br />
+              {{ vm.venueCityState() }}
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          @if (vm.ticketsUrl()) {
+          <a
+            [href]="vm.ticketsUrl()"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700"
+          >
+            Get Tickets
+          </a>
+          }
+          <button class="ml-auto px-3 py-1.5 rounded border" (click)="onClose()">Close</button>
+        </div>
+      </div>
+      }
+    </article>
+  </div>
+</div>

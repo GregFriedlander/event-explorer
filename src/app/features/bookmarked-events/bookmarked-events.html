@@ -1,0 +1,45 @@
+<section class="space-y-6 p-4 max-w-7xl mx-auto">
+  <div class="flex items-center justify-between">
+    <h1 class="text-xl font-semibold">Bookmarks</h1>
+
+    <button
+      class="px-3 py-1 rounded border disabled:opacity-50"
+      (click)="clearAll()"
+      [disabled]="!events.bookmarkedCards().length"
+    >
+      Clear all
+    </button>
+  </div>
+
+  @if (!events.bookmarkedCards().length) {
+    <div class="rounded border p-6 text-slate-600">
+      No bookmarks yet. Go to
+      <a routerLink="/" class="text-blue-600 underline">Events</a>
+      and tap “Bookmark”.
+    </div>
+  } @else {
+    <app-event-grid
+      [events]="sorted()"
+      (openDetails)="openDetails($event)"
+    >
+      <ng-template let-e>
+        <!-- Minimal action: Remove bookmark -->
+        <button
+          card-actions
+          class="px-3 py-1 rounded border text-red-700 border-red-300"
+          (click)="$event.stopPropagation(); bookmarks.set(e.id, false)"
+        >
+          Remove
+        </button>
+
+        <!-- Optional: show state or add another action
+        <app-bookmark-toggle
+          card-actions
+          [bookmarked]="true"
+          (bookmarkedChange)="bookmarks.set(e.id, $event)">
+        </app-bookmark-toggle>
+        -->
+      </ng-template>
+    </app-event-grid>
+  }
+</section>

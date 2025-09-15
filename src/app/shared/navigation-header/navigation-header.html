@@ -1,0 +1,21 @@
+<nav class="bg-white border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex h-12 space-x-6 items-center">
+      <a
+        routerLink="/"
+        routerLinkActive="text-blue-600 border-b-2 border-blue-600"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="text-slate-600 hover:text-slate-900 px-1 pt-1 text-sm font-medium"
+      >
+        Events
+      </a>
+      <a
+        routerLink="/bookmarks"
+        routerLinkActive="text-blue-600 border-b-2 border-blue-600"
+        class="text-slate-600 hover:text-slate-900 px-1 pt-1 text-sm font-medium"
+      >
+        Bookmarks
+      </a>
+    </div>
+  </div>
+</nav>
